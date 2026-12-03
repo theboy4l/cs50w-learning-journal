@@ -1,5 +1,8 @@
 
-from django.shortcuts import render
+import random
+import markdown2
+
+from django.shortcuts import render, redirect
 from . import util
 
 
@@ -19,9 +22,11 @@ def title(request, title):
             "message": "Page not found."
         })
 
+    html_content = markdown2.markdown(content)
+
     return render(request, "encyclopedia/entry.html", {
         "title": title,
-        "content": content
+        "content": html_content
     })
 
 
@@ -34,8 +39,9 @@ def search(request):
         if query.lower() in entry.lower():
             results.append(entry)
 
-    if len(results) == 1 and results[0].lower() == query.lower():
-        return title(request, results[0])
+    for entry in entries:
+        if entry.lower() == query.lower():
+            return redirect("title", title=entry)
 
     return render(request, "encyclopedia/search_results.html", {
         "query": query,
@@ -56,6 +62,11 @@ def save_page(request):
     page_title = request.POST.get("title", "")
     content = request.POST.get("content", "")
 
+    if not page_title.strip() or not content.strip():
+        return render(request, "encyclopedia/error.html", {
+            "message": "Title and content cannot be empty."
+        })
+
     if util.get_entry(page_title) is not None:
         return render(request, "encyclopedia/error.html", {
             "message": "A page with this title already exists."
@@ -63,4 +74,37 @@ def save_page(request):
 
     util.save_entry(page_title, content)
 
-    return title(request, page_title)
+    return redirect("title", title=page_title)
+
+
+def edit_page(request, title):
+    content = util.get_entry(title)
+
+    if content is None:
+        return render(request, "encyclopedia/error.html", {
+            "message": "Page not found."
+        })
+
+    if request.method == "POST":
+        new_content = request.POST.get("content", "")
+        util.save_entry(title, new_content)
+
+        return redirect("title", title=title)
+
+    return render(request, "encyclopedia/edit_page.html", {
+        "title": title,
+        "content": content
+    })
+
+
+def random_page(request):
+    entries = util.list_entries()
+
+    if not entries:
+        return render(request, "encyclopedia/error.html", {
+            "message": "There are no encyclopedia entries."
+        })
+
+    random_entry = random.choice(entries)
+
+    return redirect("title", title=random_entry)
