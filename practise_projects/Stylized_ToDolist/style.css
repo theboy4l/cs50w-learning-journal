@@ -1,0 +1,81 @@
+
+/* General page styling */
+body {
+    background-color: #121212;
+    color: #f5f5f5;
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 40px;
+}
+
+/* Main heading */
+header {
+    text-align: center;
+    letter-spacing: 4px;
+}
+
+/* To-do list container */
+.todo-list-container {
+    max-width: 600px;
+    margin: 40px auto;
+    padding: 25px;
+    background-color: #1e1e1e;
+    border-radius: 12px;
+}
+
+.todo-list-container > p {
+    color: #999;
+    font-size: 12px;
+    letter-spacing: 2px;
+}
+
+/* Main task list */
+.todo-list {
+    list-style: none;
+    padding: 0;
+}
+
+.todo-list > li {
+    padding: 18px 0;
+    border-bottom: 1px solid #333;
+}
+
+/* Task labels */
+.todo-list label {
+    margin-left: 10px;
+    font-size: 16px;
+}
+
+/* Nested lists */
+.sub-item {
+    list-style: none;
+    padding-left: 30px;
+    margin-top: 12px;
+}
+
+/* All link states */
+.sub-item-link {
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.sub-item-link:link {
+    color: #a78bfa;
+}
+
+.sub-item-link:visited {
+    color: #c084fc;
+}
+
+.sub-item-link:hover {
+    color: #facc15;
+}
+
+.sub-item-link:focus {
+    outline: 2px solid #facc15;
+    outline-offset: 4px;
+}
+
+.sub-item-link:active {
+    color: #fb7185;
+}
