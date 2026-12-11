@@ -13,14 +13,13 @@ def index(request):
         "entries": entries
     })
 
-
 def title(request, title):
     content = util.get_entry(title)
 
     if content is None:
         return render(request, "encyclopedia/error.html", {
             "message": "Page not found."
-        })
+        }, status=404)
 
     html_content = markdown2.markdown(content)
 
@@ -28,7 +27,6 @@ def title(request, title):
         "title": title,
         "content": html_content
     })
-
 
 def search(request):
     query = request.GET.get("q", "")

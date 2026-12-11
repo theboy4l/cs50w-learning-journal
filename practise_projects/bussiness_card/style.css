@@ -1,0 +1,118 @@
+
+/* General page styling */
+body {
+  background-color: rosybrown;
+  font-family: Arial, sans-serif;
+  margin: 0;
+  padding: 0;
+  color: #f5f5f5;
+}
+
+/* Business card */
+.business-card {
+  width: 300px;
+  background-color: #2b2b2b;
+  padding: 20px;
+  margin: 100px auto;
+  text-align: center;
+  font-size: 16px;
+  border-radius: 12px;
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.25);
+  border: 1px solid #454545;
+  box-sizing: content-box;
+}
+
+/* Profile section */
+.about figure {
+  margin: 0 0 20px;
+}
+
+.profile-image {
+  max-width: 100%;
+  width: 140px;
+  height: 140px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 3px solid #b76e79;
+}
+
+/* Name and designation */
+p {
+  margin-top: 5px;
+  margin-bottom: 5px;
+}
+
+.full-name {
+  font-size: 23px;
+  font-weight: bold;
+  letter-spacing: 0.5px;
+  color: #ffffff;
+}
+
+.designation {
+  color: #c5c5c5;
+  font-size: 14px;
+}
+
+.company {
+  color: #b76e79;
+  font-size: 13px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-top: 10px;
+}
+
+/* Dividers */
+hr {
+  border: none;
+  height: 1px;
+  background-color: #505050;
+  margin: 20px 0;
+}
+
+/* Contact section */
+.contact p {
+  color: #d0d0d0;
+  font-size: 13px;
+  margin: 10px 0;
+}
+
+/* Portfolio link */
+a {
+  text-decoration: none;
+}
+
+.portfolio-link {
+  display: inline-block;
+  margin-top: 12px;
+  color: #b76e79;
+  font-weight: bold;
+  font-size: 14px;
+  border-bottom: 1px solid #b76e79;
+  padding-bottom: 3px;
+  transition: color 0.3s ease;
+}
+
+.portfolio-link:hover {
+  color: #ffffff;
+}
+
+/* Social media */
+.social-media h2 {
+  font-size: 17px;
+  color: #ffffff;
+  margin-bottom: 18px;
+}
+
+.social-media a {
+  display: inline-block;
+  color: #c5c5c5;
+  font-size: 13px;
+  margin: 0 5px;
+  transition: color 0.3s ease;
+}
+
+.social-media a:hover {
+  color: #b76e79;
+}

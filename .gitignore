@@ -11,3 +11,6 @@ venv/
 
 # Environment variables
 .env
+
+# Django production-collected static files
+/Week-02/wiki/staticfiles/
